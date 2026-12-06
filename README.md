@@ -71,7 +71,7 @@ The website supports a target-weight calculator. It does **not** make financial 
 
 ## Old-gold example
 
-The requested result of **₹41,274 for 4g** at **₹11,465/gram** corresponds to `4 × 0.90 × 11,465 = ₹41,274`. Since that per-gram rate is already for **22K/916 gold**, applying an additional `× 0.916` would double-count the purity. This is an estimate, not an authorized final valuation.
+At the **26 Nov 2026 screenshot rate of ₹11,440/gram**, a 4g example is `4 × 0.90 × 11,440 = ₹41,184`. Since that per-gram rate is already for **22K/916 gold**, applying an additional `× 0.916` would double-count the purity. This is an estimate, not an authorized final valuation; the live board rate changes over time.
 
 ## Browser voice / AI
 

@@ -1,6 +1,8 @@
 {
-  "gold22k": 11465,
-  "silver": 175,
-  "updatedAt": "Backup only — may be outdated",
-  "source": "Fallback reference; Thangamayil live rates are preferred"
+  "gold22k": 11440,
+  "gold24k": 12480,
+  "gold18k": 9360,
+  "silver": 165,
+  "updatedAt": "26/11/26 2:52 PM",
+  "source": "https://www.thangamayil.com/"
 }
