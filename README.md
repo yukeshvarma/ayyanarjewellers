@@ -1,19 +1,19 @@
-# Ayyanar Jewellers, Sayalgudi — GitHub & Netlify website
+# Ayyanar Jewellers, Sayalgudi - GitHub & Netlify website
 
 Official target website: **https://ayyanarjewellerssayalgudi.netlify.app/**
 
 ## What's included
 
-- `index.html` — jewellery catalogue, live Thangamayil gold/silver rates, bilingual sections, voice-enabled customer assistant (browser speech support required), savings scheme calculator, old-gold estimate, contact links and leadership.
-- `scheme-poster-details.jpeg` — original Tamil promotional poster, preserved unchanged.
-- `scheme-poster-aj-concept.webp` — **approved illustrative** poster graphic with a black-background AJ monogram and gift box. It is not the source of the business terms; use the unedited poster for exact conditions.
-- `bridal-concept-approved.webp` — AI-generated bridal visual selected for the site. **Not a celebrity endorsement**.
-- `admin.html` — local product editor to export `products.json`, plus a Surabi market monitor with its public page, browser alerts, 22K chart, weekly/monthly comparisons and CSV export. Daily Thangamayil rates load automatically. **Not an authenticated database/admin portal**. Rate history is stored only in that browser.
-- `products.json` — published products, removed IDs and whether to hide the illustrative built-in catalogue.
-- `rates.json` — last-resort backup rates used only if the live rate service is unavailable. It is not used for routine daily rate updates.
-- `netlify/functions/thangamayil-rates.mjs` — reads the published rates from Thangamayil’s public homepage for the website and product editor.
-- `google04118ca32b07924e.html` — exact Google Search Console HTML-file verification.
-- `sitemap.xml`, `robots.txt`, `netlify.toml` — crawler and hosting configuration.
+- `index.html` - jewellery catalogue, live Thangamayil gold/silver rates, bilingual sections, voice-enabled customer assistant (browser speech support required), savings scheme calculator, old-gold estimate, contact links and leadership.
+- `scheme-poster-details.jpeg` - original Tamil promotional poster, preserved unchanged.
+- `scheme-poster-aj-concept.webp` - **approved illustrative** poster graphic with a black-background AJ monogram and gift box. It is not the source of the business terms; use the unedited poster for exact conditions.
+- `bridal-concept-approved.webp` - AI-generated bridal visual selected for the site. **Not a celebrity endorsement**.
+- `admin.html` - local product editor to export `products.json`, plus a Surabi market monitor with its public page, browser alerts, 22K chart, weekly/monthly comparisons and CSV export. Daily Thangamayil rates load automatically. **Not an authenticated database/admin portal**. Rate history is stored only in that browser.
+- `products.json` - published products, removed IDs and whether to hide the illustrative built-in catalogue.
+- `rates.json` - last-resort backup rates used only if the live rate service is unavailable. It is not used for routine daily rate updates.
+- `netlify/functions/thangamayil-rates.mjs` - reads the published rates from Thangamayil’s public homepage for the website and product editor.
+- `google04118ca32b07924e.html` - exact Google Search Console HTML-file verification.
+- `sitemap.xml`, `robots.txt`, `netlify.toml` - crawler and hosting configuration.
 
 ## Deploy on GitHub and Netlify
 
@@ -29,9 +29,9 @@ Official target website: **https://ayyanarjewellerssayalgudi.netlify.app/**
 
 1. Open `admin.html` in your own browser (local file or deployed page). It is a **draft/export tool**, not a secure login.
 2. Choose **Import products.json** if you already have published products.
-3. Add an item: **ID, SKU, Name, Metal (Gold/Silver), Category, Stock Quantity, Weight (grams), Wastage %, Making Charges per piece and/or per gram, GST %, Discount %, Image**.
-4. Put product photo files into `assets/products/` in GitHub. Set image path such as `assets/products/AJ-SILVER-001.jpg`.
-5. Choose **Save product**, then **Download products.json**. Commit it to the repository root. After Netlify builds, your new product appears on the website.
+3. Add an item: **ID, SKU, Name, Metal (Gold/Silver), Category, Stock Quantity, Weight (grams), Wastage %, Making Charges per piece and/or per gram, GST %, Discount %, and the main Image path**. A **Model photo path** and **Interactive 3D model path** are optional.
+4. Put photo files into the assets/products/ folder in GitHub. For these current files, use assets/products/NECKLACE_PRODUCT_1.png as the main image and assets/products/NECKLACE_PRODUCT_1_MODEL.png as the optional model photo. Match capitalization and file extensions exactly.
+5. Choose **Save product**, then **Download products.json**. Commit products.json to the repository root and the image files under assets/products/. After Netlify deploys, check the item on the website.
 6. To remove an item, use **Remove** in the editor and export again. For built-in example designs, enter its ID under **Remove existing design ID** and export.
 7. If you want only your real inventory (not the demo products), select **Show only products from products.json** and publish your full product set.
 

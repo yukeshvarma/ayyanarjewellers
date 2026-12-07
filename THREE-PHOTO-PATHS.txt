@@ -1,0 +1,15 @@
+AYYANAR JEWELLERS PRODUCT PHOTO PATHS
+
+Each item below is a PNG image. In Admin, use the three photo path fields in this order.
+
+NECKLACE
+Product photo: assets/products/necklace-product-1.png
+Model photo:   assets/products/necklace-model-1.png
+Third photo:   assets/products/necklace-view-3d-style.png
+
+RING
+Product photo: assets/products/ring-product-r1.png
+Model photo:   assets/products/ring-model-r1.png
+Third photo:   assets/products/ring-view-3d-style.png
+
+The third PNG is a still photo with a 3D-style presentation. For a genuinely rotatable 3D view, replace that third path with a real .glb file. Upload these files to assets/products/ in the GitHub repository. The necklace is already listed in products.json with all three paths. Add the ring using Admin after entering its actual weight and other product details.
