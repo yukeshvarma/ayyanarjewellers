@@ -261,6 +261,11 @@
     .dialog-photo-card:nth-child(2):hover,.dialog-photo-card:nth-child(2):focus-within { transform:rotateY(2deg) translateZ(7px); }
     .dialog-photo-card img { position:relative; inset:auto; width:100%; height:100%; padding:10px; object-fit:contain; filter:drop-shadow(0 12px 12px rgba(83,60,26,.2)); transition:transform .25s; }
     .dialog-photo-card:hover img,.dialog-photo-card:focus-within img { transform:translateZ(16px) scale(1.025); }
+    .dialog-photo-card { cursor:zoom-in; touch-action:manipulation; }
+    .dialog-photo-card:focus-visible { outline:3px solid #a97825; outline-offset:2px; }
+    .dialog-photo-card.is-zoomed { z-index:5; overflow:hidden; cursor:zoom-out; transform:none!important; box-shadow:0 18px 36px rgba(54,38,17,.32); }
+    .dialog-photo-card.is-zoomed img { transform:scale(1.8); filter:drop-shadow(0 12px 12px rgba(83,60,26,.2)); }
+    .dialog-photo-card.is-zoomed figcaption { background:rgba(255,253,248,.96); }
     .dialog-photo-card figcaption { position:absolute; right:7px; bottom:7px; left:7px; padding:7px 5px; color:#443721; background:rgba(255,253,248,.93); font-size:7px; letter-spacing:.1em; text-align:center; text-transform:uppercase; }
     .dialog-preview-pane[data-preview-pane="photo"] .dialog-preview-message { inset:auto 12px 7px; z-index:2; margin:0; padding:5px 7px; text-align:center; font-size:7px; }
     .dialog-preview-message { position:absolute; inset:auto 14px 48px; margin:0; padding:8px 10px; border-radius:4px; color:#49371b; background:rgba(255,253,248,.92); font-size:9px; line-height:1.5; }
@@ -519,12 +524,15 @@ body{font-size:16px}
 .social-links-large a::before{content:none}
 .social-brand-icon{display:grid;place-items:center;width:56px;height:56px;flex:none}
 .social-brand-icon svg{display:block;width:48px;height:48px}
-.popular-shorts-section .shorts-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
-.popular-shorts-section .short-card{min-width:0;overflow:hidden;border:1px solid #dec89e;border-radius:12px;background:#fff9ec}
-.popular-shorts-section .short-card iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#211}
-.popular-shorts-section .short-card h3{margin:0;padding:10px 12px;color:#49351b;font-size:13px;line-height:1.5}
-@media(max-width:1000px){.popular-shorts-section .shorts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.popular-shorts-section .shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.scheme-dialog{max-width:min(650px,94vw);width:100%;max-height:90vh;border:1px solid #d6b779;background:#fffaf0;border-radius:17px;overflow-y:auto;padding:25px}
+.popular-shorts-section .short-player-layout{display:grid;grid-template-columns:minmax(210px,340px) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+.popular-shorts-section .short-player-frame{width:100%;max-width:340px;aspect-ratio:9/16;overflow:hidden;border:1px solid #dec89e;border-radius:12px;background:#211}
+.popular-shorts-section .short-player-frame iframe{display:block;width:100%;height:100%;border:0}
+.popular-shorts-section .short-player-details{max-width:560px}
+.popular-shorts-section .short-player-details h3{margin:8px 0 14px;color:#49351b;font:500 clamp(22px,3vw,34px)/1.25 var(--serif)}
+.popular-shorts-section .short-player-details p{color:#76694f;font-size:13px;line-height:1.7}
+.popular-shorts-section .short-player-controls{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.popular-shorts-section .short-player-layout{grid-template-columns:minmax(0,1fr);justify-items:center}.popular-shorts-section .short-player-details{width:100%;max-width:420px}}
+.scheme-dialog{max-width:min(650px,94vw);width:100%;max-height:90vh;border:1px solid #d6b779;background:#fffaf0;border-radius:17px;overflow-y:auto;padding:25px}
 .scheme-dialog h2{font:600 clamp(24px,4vw,38px) var(--serif);margin:3px 0 8px}
 .scheme-dialog p{font-size:13px;color:#665842;line-height:1.7}
 .scheme-dialog label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
@@ -550,6 +558,7 @@ body{font-size:16px}
   .thangamayil-rate-card{min-height:0;align-self:stretch}.thangamayil-live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 0}.thangamayil-live-grid>div{padding:10px;background:#fffdf8;border:1px solid rgba(168,129,59,.24)}.thangamayil-live-grid span{display:block;color:#7f7159;font-size:11px}.thangamayil-live-grid strong{display:block;margin-top:7px;color:#7b551c;font:600 clamp(18px,2.4vw,26px) Georgia,serif}.thangamayil-rate-card .rate-source{align-items:center}.thangamayil-rate-card .rate-source span{max-width:70%}@media(max-width:760px){.thangamayil-live-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.thangamayil-rate-card .rate-source span{max-width:62%}}
   </style>
 <meta name="google" content="notranslate"><meta name="format-detection" content="telephone=yes"><script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Ayyanar Jewellers","url":"https://ayyanarjewellerssayalgudi.netlify.app/","telephone":["+919443178862","+916383243448","+919363738269"],"email":"ayyanarjewellers2017@gmail.com","address":{"@type":"PostalAddress","streetAddress":"10/89, SH 49, Thoothukudi Road","addressLocality":"Sayalgudi","addressRegion":"Tamil Nadu","postalCode":"623120","addressCountry":"IN"},"sameAs":["https://maps.app.goo.gl/uq76URUip3KGBLuK6", "https://wa.me/919363738269", "https://www.instagram.com/reel/Db14E_HT193/", "https://www.youtube.com/channel/UCyF3LJOzrvRjUB2CCyjgZNQ", "https://www.facebook.com/100024687904780/videos/%E0%AE%9A%E0%AE%BE%E0%AE%AF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF-%E0%AE%85%E0%AE%AF%E0%AF%8D%E0%AE%AF%E0%AE%A9%E0%AE%BE%E0%AE%B0%E0%AF%8D-%E0%AE%9C%E0%AF%82%E0%AE%B5%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%9A%E0%AF%87%E0%AE%A4%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D-%E0%AE%AE%E0%AE%BF%E0%AE%95-%E0%AE%95%E0%AF%81%E0%AE%B1%E0%AF%88%E0%AE%B5%E0%AF%81%E0%AE%A4%E0%AE%BE%E0%AE%A9%E0%AF%8Dphone-94431788629843428169/1397652515608155/"]}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1466173605351282" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9092781690717025" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="announcement">Ayyanar Jewellers · Sayalgudi <span aria-hidden="true">·</span> Made for the moments you keep</div>
@@ -570,7 +579,7 @@ body{font-size:16px}
   <div class="brand-ribbon" role="region" aria-label="Ayyanar Jewellers traditions and values"><div class="brand-ribbon-track"><span>Ayyanar Jewellers · Sayalgudi · Since 1989 · Tradition at heart · Gold with devotional meaning · Made for the moments you keep</span><span aria-hidden="true">Ayyanar Jewellers · Sayalgudi · Since 1989 · Tradition at heart · Gold with devotional meaning · Made for the moments you keep</span></div></div>
 
   <main id="top">
-    <section class="rates-band" id="gold-rates" aria-labelledby="ratesTitle"><div class="rates-inner"><div class="rates-copy"><p class="eyebrow">Published rates · Thangamayil</p><h2 id="ratesTitle">Gold and silver rates, as posted.</h2><p>Product estimates update from the published 22K gold and silver rates.</p></div><article class="rate-card thangamayil-rate-card"><h3 class="rate-title"><span>THANGAMAYIL RATE BOARD</span><span>Live source</span></h3><div class="thangamayil-live-grid" aria-live="polite"><div><span>22K Gold · 1g</span><strong data-thangamayil-rate="gold22k">Loading…</strong></div><div><span>24K Gold · 1g</span><strong data-thangamayil-rate="gold24k">Loading…</strong></div><div><span>18K Gold · 1g</span><strong data-thangamayil-rate="gold18k">Loading…</strong></div><div><span>Silver · 1g</span><strong data-thangamayil-rate="silver">Loading…</strong></div></div><div class="rate-source"><span id="liveRateStatus">Loading the latest published rates…</span><a href="https://www.thangamayil.com/" target="_blank" rel="noopener noreferrer">Open source page ↗</a></div></article></div></section>
+    <section class="rates-band" id="gold-rates" aria-labelledby="ratesTitle"><div class="rates-inner"><div class="rates-copy"><p class="eyebrow">Published rates · Thangamayil</p><h2 id="ratesTitle">Gold and silver rates, as posted.</h2><p>Product estimates update from the published 22K gold and silver rates.</p></div><article class="rate-card thangamayil-rate-card"><h3 class="rate-title"><span>THANGAMAYIL RATE BOARD</span><span>Live source</span></h3><div class="thangamayil-live-grid" aria-live="polite"><div><span>22K Gold · 1g</span><strong data-thangamayil-rate="gold22k">Loading…</strong></div><div><span>24K Gold · 1g</span><strong data-thangamayil-rate="gold24k">Loading…</strong></div><div><span>18K Gold · 1g</span><strong data-thangamayil-rate="gold18k">Loading…</strong></div><div><span>Silver · 1g</span><strong data-thangamayil-rate="silver">Loading…</strong></div></div><div class="rate-source"><a href="https://www.thangamayil.com/" target="_blank" rel="noopener noreferrer">Open source page ↗</a></div></article></div></section>
 
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-inner">
@@ -642,13 +651,15 @@ body{font-size:16px}
 <section class="section popular-shorts-section" id="popular-shorts">
   <p class="eyebrow" data-en="From our YouTube channel" data-ta="எங்கள் YouTube சேனலில் இருந்து">From our YouTube channel</p>
   <h2 data-en="Our most popular Shorts" data-ta="எங்கள் பிரபலமான Shorts">Our most popular Shorts</h2>
-  <p data-en="Five videos currently at the top of our channel's Popular list. View counts can change over time." data-ta="எங்கள் சேனலின் பிரபலமான பட்டியலில் தற்போது முன்னிலையில் உள்ள ஐந்து காணொளிகள். பார்வை எண்ணிக்கை காலப்போக்கில் மாறலாம்.">Five videos currently at the top of our channel's Popular list. View counts can change over time.</p>
-  <div class="shorts-grid">
-    <article class="short-card"><iframe src="https://www.youtube-nocookie.com/embed/yn2OVO1eT0s?rel=0" title="Ayyanar Jewellers Short: வலியை மறப்போம் மீண்டும் வாங்கி வலிமை ஆவோம்" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3 lang="ta">வலியை மறப்போம் மீண்டும் வாங்கி வலிமை ஆவோம்</h3></article>
-    <article class="short-card"><iframe src="https://www.youtube-nocookie.com/embed/tHkXHjF_4Lc?rel=0" title="Ayyanar Jewellers Short: பயப்படாதீங்க விலை குறைந்து விடும்" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3 lang="ta">பயப்படாதீங்க விலை குறைந்து விடும்</h3></article>
-    <article class="short-card"><iframe src="https://www.youtube-nocookie.com/embed/7iRjaF0A0XE?rel=0" title="Ayyanar Jewellers Short: எதிர்காலம் வரும் வரை kathiruppom" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3 lang="ta">எதிர்காலம் வரும் வரை kathiruppom</h3></article>
-    <article class="short-card"><iframe src="https://www.youtube-nocookie.com/embed/jGHpe5a8oXc?rel=0" title="Ayyanar Jewellers Short: வாங்க சாயல்குடி அய்யனார் ஜூவல்லரிக்கு" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3 lang="ta">அதை யோசிச்சா மாட்டிக்குவோம்! வாங்க சாயல்குடி அய்யனார் ஜூவல்லரிக்கு</h3></article>
-    <article class="short-card"><iframe src="https://www.youtube-nocookie.com/embed/UAizVsUO5bY?rel=0" title="Ayyanar Jewellers Short: December 8 பெரிய மாற்றம்" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3 lang="ta">December 8 பெரிய மாற்றம் 9443178862</h3></article>
+  <p data-en="Featured videos from our YouTube channel. Playback advances automatically." data-ta="எங்கள் YouTube சேனலில் இருந்து தேர்ந்தெடுக்கப்பட்ட காணொளிகள். காணொளிகள் தானாக அடுத்தடுத்து இயங்கும்.">Featured videos from our YouTube channel. Playback advances automatically.</p>
+  <div class="short-player-layout">
+    <div class="short-player-frame"><div id="shortsPlayer" aria-label="Ayyanar Jewellers YouTube Shorts player"></div></div>
+    <div class="short-player-details">
+      <p class="eyebrow">Playing in sequence</p>
+      <h3 id="shortsNowPlaying" aria-live="polite">Preparing video player</h3>
+      <div class="short-player-controls"><button class="btn btn-outline" type="button" id="shortsPrevious">Previous</button><button class="btn" type="button" id="shortsNext">Next</button></div>
+      <p id="shortsPlaybackStatus" role="status">Muted playback starts when this section comes into view. Use the YouTube player to turn sound on.</p>
+    </div>
   </div>
 </section><section class="section contact-section" id="contact"><p class="eyebrow" data-en="Visit our showroom" data-ta="எங்கள் கடைக்கு வருக">Visit our showroom</p><h2 data-en="Contact Ayyanar Jewellers" data-ta="அய்யனார் ஜூவல்லர்ஸ் தொடர்பு">Contact Ayyanar Jewellers</h2><p>10/89, SH 49, Thoothukudi Road, Sayalgudi, Ramanathapuram, Tamil Nadu 623120</p><div class="contact-grid"><div><strong data-en="Call us" data-ta="தொலைபேசி">Call us</strong><p><span aria-hidden="true">☎</span> <a href="tel:+919443178862">94431 78862</a> · <a href="tel:+916383243448">63832 43448</a> · <a href="tel:+919363738269">93637 38269</a></p></div><div><strong>Email</strong><p><span aria-hidden="true">✉</span> <a href="mailto:ayyanarjewellers2017@gmail.com">ayyanarjewellers2017@gmail.com</a></p></div></div><p class="contact-intro" data-en="Call, visit or connect with us through our official channels." data-ta="எங்கள் கடையுடன் தொலைபேசி, சமூக வலைதளம் மற்றும் நேரில் தொடர்பு கொள்ளுங்கள்.">Call, visit or connect with us through our official channels.</p><div class="large-store-mark"><img id="contactBrandMark" alt="Ayyanar Jewellers AJ emblem"/><div><strong>Ayyanar Jewellers</strong><span>Sayalgudi · Since 1989</span></div></div>
     <div class="social-links social-links-large"><a href="https://maps.app.goo.gl/uq76URUip3KGBLuK6" target="_blank" rel="noopener noreferrer">Google Maps</a> <a href="https://wa.me/919363738269" target="_blank" rel="noopener noreferrer">WhatsApp</a> <a href="https://www.instagram.com/reel/Db14E_HT193/" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.youtube.com/channel/UCyF3LJOzrvRjUB2CCyjgZNQ" target="_blank" rel="noopener noreferrer">YouTube</a> <a href="https://www.facebook.com/100024687904780/videos/%E0%AE%9A%E0%AE%BE%E0%AE%AF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF-%E0%AE%85%E0%AE%AF%E0%AF%8D%E0%AE%AF%E0%AE%A9%E0%AE%BE%E0%AE%B0%E0%AF%8D-%E0%AE%9C%E0%AF%82%E0%AE%B5%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%9A%E0%AF%87%E0%AE%A4%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D-%E0%AE%AE%E0%AE%BF%E0%AE%95-%E0%AE%95%E0%AF%81%E0%AE%B1%E0%AF%88%E0%AE%B5%E0%AF%81%E0%AE%A4%E0%AE%BE%E0%AE%A9%E0%AF%8Dphone-94431788629843428169/1397652515608155/" target="_blank" rel="noopener noreferrer">Facebook</a> <a href="https://pin.it/jxx8OGDcP" target="_blank" rel="noopener noreferrer">Pinterest</a></div></section>
@@ -772,7 +783,7 @@ body{font-size:16px}
         for(const p of products){
           if(!p||!p.id||!p.name||!p.image)continue;
           if(!/^[\w-]{1,90}$/.test(String(p.id)))continue;
-          let category=categories.find(c=>c.id===p.categoryId);
+          const categoryAliases={necklace:"necklaces",chain:"chains"};let category=categories.find(c=>c.id===(categoryAliases[p.categoryId]||p.categoryId));
           if(!category){
             if(p.categoryId!=="silver")continue;
             category={id:"silver",label:"Silver Jewellery",kicker:"Silver collection",items:[]};
@@ -783,22 +794,17 @@ body{font-size:16px}
             }
           }
           for(const c of categories)c.items=c.items.filter(item=>item.id!==p.id);
-          category.items.push({...p,model:p.model||p.image});
+          category.items.push({...p,categoryId:category.id,model:p.model||p.image});
         }
         allProducts=categories.flatMap(c=>c.items.map(item=>({...item,category:c.label,categoryId:c.id})));
         renderCatalog();
       }catch(e){console.warn('Product inventory not loaded',e);}
     }
     function displayLiveRates(incoming){
+      const liveSource=incoming.live!==false;
       for(const [key,value] of Object.entries({gold22k:shopRates.gold22k,gold24k:shopRates.gold24k,gold18k:shopRates.gold18k,silver:shopRates.silver})){
         const node=document.querySelector(`[data-thangamayil-rate="${key}"]`);
-        if(node)node.textContent=value>0?formatRupees(value):'-';
-      }
-      const status=document.getElementById('liveRateStatus');
-      if(status){
-        const boardTime=incoming.live===false?`Backup from Thangamayil board update ${incoming.updatedAt||'date not recorded'}; values may have changed.`:incoming.updatedAt&&incoming.updatedAt!=='Update time not shown'?`Board updated ${incoming.updatedAt}`:'Board update time not shown';
-        const live=incoming.live===false?'Live source unavailable; showing the saved backup rate.':'Product estimates refresh from Thangamayil automatically.';
-        status.textContent=`${live} ${boardTime} · GST is calculated separately for each product.`;
+        if(node)node.textContent=liveSource&&value>0?formatRupees(value):'-';
       }
     }
     async function loadPublishedRates(){
@@ -816,21 +822,9 @@ body{font-size:16px}
         renderCatalog();
       }catch(liveError){
         console.warn('Could not refresh Thangamayil rates',liveError);
-        try{
-          const response=await fetch('./rates.json',{cache:'no-store'}); if(!response.ok)throw liveError;
-          const backup=await response.json();
-          for(const key of ['gold22k','gold24k','gold18k','silver'])if(Number(backup[key])>0)shopRates[key]=Number(backup[key]);
-          shopRates.updatedAt=String(backup.updatedAt||'Saved backup rate');
-          SHOP_916_RATE=shopRates.gold22k;SHOP_RATE_DATE=shopRates.updatedAt;window.__ayyanarGoldRate=shopRates.gold22k;
-          ratesResolved=true;rateLoadFailed=false;
-          displayLiveRates({...shopRates,live:false});
-          renderCatalog();
-        }catch(backupError){
-          ratesResolved=true;rateLoadFailed=true;renderCatalog();
-          const status=document.getElementById('liveRateStatus');
-          if(status)status.textContent='Thangamayil could not be reached. Displayed estimates use a saved fallback rate; confirm today’s source rate before purchase.';
-          console.warn('No saved rate backup available',backupError);
-        }
+        ratesResolved=true;rateLoadFailed=true;SHOP_RATE_DATE='Rate unavailable';
+        displayLiveRates({...shopRates,live:false});
+        renderCatalog();
       }
     }
     loadPublishedProducts();loadPublishedRates();
@@ -850,6 +844,7 @@ body{font-size:16px}
       aiMessages.append(message); aiMessages.scrollTop=aiMessages.scrollHeight; return message;
     }
     function showPriceInvoice(raw,grams,wastagePercent,discountPercent) {
+      if(!ratesResolved||rateLoadFailed){addChatMessage("The current Thangamayil rate is unavailable. Please check its rate board or contact the shop before estimating.");return;}
       const roundMoney=value=>Math.round((value+Number.EPSILON)*100)/100;
       const money=value=>new Intl.NumberFormat("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
       const lineTotal=roundMoney(grams*SHOP_916_RATE*(1+wastagePercent/100));
@@ -1057,6 +1052,7 @@ body{font-size:16px}
       const weightMatch=extractWeightGrams(lower);
       const asksPrice=/price|cost|quote|estimate|how much|rate/.test(lower);
       if(asksPrice||weightMatch){
+        if(!ratesResolved||rateLoadFailed){addChatMessage("The current Thangamayil rate is unavailable. Please check its rate board or contact the shop before estimating.");return;}
         if(!weightMatch&&/rate|today|per gram|916|22k|22 k/.test(lower)){addChatMessage(`The product estimate uses Thangamayil’s published 22K/916 rate of ₹${SHOP_916_RATE.toLocaleString("en-IN")}/g, updated ${SHOP_RATE_DATE}. The site refreshes the rate automatically when opened. Please confirm the final quote with Ayyanar before purchase. <a href="${SHOP_RATE_SOURCE}" target="_blank" rel="noreferrer">Open Thangamayil rate board ↗</a>`,"assistant",true);return;}
         if(!weightMatch){addChatMessage("Sure-what is the approximate weight in grams? I use the Chennai 22K (916) reference rate with Ayyanar's margin bands.");return;}
         const grams=weightMatch;
@@ -1304,8 +1300,8 @@ body{font-size:16px}
       const model3d=typeof item.model3d==="string"&&/^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[\w ./()-]+\.glb$/i.test(item.model3d.trim())?item.model3d.trim():"";
       const thirdPhoto=typeof item.extraImage==="string"&&/^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[\w ./()-]+\.(?:png|jpe?g|webp)$/i.test(item.extraImage.trim())?item.extraImage.trim():"";
       const photoItems=[{src:item.image,label:"Product photo",alt:`Product photo of ${item.name}`},{src:item.model||item.image,label:"Model photo",alt:`Model photo of ${item.name}`},...(thirdPhoto?[{src:thirdPhoto,label:"Third photo",alt:`Additional photo of ${item.name}`}]:[])];
-      const photoCards=photoItems.map(photo=>`<figure class="dialog-photo-card"><img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(photo.label)}</figcaption></figure>`).join("");
-      document.getElementById("productDialogContent").innerHTML=`<div class="dialog-model"><div class="dialog-preview-tabs" role="group" aria-label="Product preview mode"><button class="dialog-preview-tab" type="button" data-preview-mode="photo" aria-pressed="true">Photos</button><button class="dialog-preview-tab" type="button" data-preview-mode="3d" aria-pressed="false" ${model3d?"":"disabled title=\"Add a .glb model path in the admin portal to enable\""}>3D view</button></div><div class="dialog-preview-pane active" data-preview-pane="photo"><div class="dialog-photo-pair">${photoCards}</div>${model3d?"":"<p class=\"dialog-preview-message\">Photo depth effect is still-image styling. A .glb file enables true interactive 3D rotation.</p>"}</div>${model3d?`<div class="dialog-preview-pane" data-preview-pane="3d"><model-viewer data-src="${escapeHtml(model3d)}" alt="Interactive 3D model of ${escapeHtml(item.name)}" camera-controls touch-action="pan-y" shadow-intensity="1" interaction-prompt="auto"></model-viewer><p class="dialog-preview-message" data-model-status aria-live="polite">Drag to rotate · pinch or scroll to zoom.</p></div>`:""}</div><div class="dialog-details"><p class="eyebrow">Ayyanar Jewellers · ${escapeHtml(item.category)}</p><h2>${escapeHtml(item.name)}</h2><div class="dialog-price">${escapeHtml(item.detail)}</div>${specHtml}${itemPriceBreakdown(item)?`<p><strong>Indicative ${itemPriceBreakdown(item).metal} price: ${formatRupees(Math.round(itemPriceBreakdown(item).total))}</strong> (including listed charges, discount and GST) · SKU ${escapeHtml(item.sku||item.id)} · Qty ${Number(item.quantity||1)}</p>`:""}<p>${escapeHtml(item.note||"See this design styled on a model.")}</p><div class="model-note">For an exact match, the catalogue should include a model photo wearing this same design. Your personal try-on preview is approximate.</div><button class="btn" type="button" data-personal-tryon="${escapeHtml(item.id)}">Try this design on me</button><button class="btn tryon-own-btn" type="button" data-dialog-add="${escapeHtml(item.id)}">Add to request bag <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div>`;
+      const photoCards=photoItems.map(photo=>`<figure class="dialog-photo-card" role="button" tabindex="0" aria-pressed="false" aria-label="${escapeHtml(photo.label)}. Double-tap or press Enter to zoom"><img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(photo.label)} · double tap to zoom</figcaption></figure>`).join("");
+      document.getElementById("productDialogContent").innerHTML=`<div class="dialog-model"><div class="dialog-preview-tabs" role="group" aria-label="Product preview mode"><button class="dialog-preview-tab" type="button" data-preview-mode="photo" aria-pressed="true">Photos</button><button class="dialog-preview-tab" type="button" data-preview-mode="3d" aria-pressed="false" ${model3d?"":"disabled title=\"Add a .glb model path in the admin portal to enable\""}>3D view</button></div><div class="dialog-preview-pane active" data-preview-pane="photo"><div class="dialog-photo-pair">${photoCards}</div>${model3d?"":"<p class=\"dialog-preview-message\">Photo depth effect is still-image styling. A .glb file enables true interactive 3D rotation.</p>"}</div>${model3d?`<div class="dialog-preview-pane" data-preview-pane="3d"><model-viewer data-src="${escapeHtml(model3d)}" alt="Interactive 3D model of ${escapeHtml(item.name)}" camera-controls auto-rotate auto-rotate-delay="0" auto-rotate-speed="30deg" camera-orbit="0deg 75deg auto" field-of-view="30deg" touch-action="pan-y" shadow-intensity="1" interaction-prompt="auto"></model-viewer><p class="dialog-preview-message" data-model-status aria-live="polite">Auto-rotates through 360° · drag to rotate · pinch or scroll to zoom.</p></div>`:""}</div><div class="dialog-details"><p class="eyebrow">Ayyanar Jewellers · ${escapeHtml(item.category)}</p><h2>${escapeHtml(item.name)}</h2><div class="dialog-price">${escapeHtml(item.detail)}</div>${specHtml}${itemPriceBreakdown(item)?`<p><strong>Indicative ${itemPriceBreakdown(item).metal} price: ${formatRupees(Math.round(itemPriceBreakdown(item).total))}</strong> (including listed charges, discount and GST) · SKU ${escapeHtml(item.sku||item.id)} · Qty ${Number(item.quantity||1)}</p>`:""}<p>${escapeHtml(item.note||"See this design styled on a model.")}</p><div class="model-note">For an exact match, the catalogue should include a model photo wearing this same design. Your personal try-on preview is approximate.</div><button class="btn" type="button" data-personal-tryon="${escapeHtml(item.id)}">Try this design on me</button><button class="btn tryon-own-btn" type="button" data-dialog-add="${escapeHtml(item.id)}">Add to request bag <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div>`;
       document.getElementById("productDialog").showModal();
     }
     let modelViewerScript;
@@ -1336,7 +1332,13 @@ body{font-size:16px}
       const add=event.target.closest("[data-add]"); const favourite=event.target.closest("[data-favorite]"); const view=event.target.closest("[data-view]");
       if(add){event.stopPropagation();addToBag(add.dataset.add)} else if(favourite){event.stopPropagation();favourite.classList.toggle("active");favourite.setAttribute("aria-pressed",favourite.classList.contains("active"));showToast(favourite.classList.contains("active")?"Saved to favourites":"Removed from favourites")} else if(view){openProduct(view.dataset.view)}
     });
-    document.getElementById("productDialogContent").addEventListener("click",event=>{const mode=event.target.closest("[data-preview-mode]");if(mode&&!mode.disabled){showProductPreviewMode(mode);return;}const tryon=event.target.closest("[data-personal-tryon]");if(tryon){beginPersonalTryOn(tryon.dataset.personalTryon);return;}const add=event.target.closest("[data-dialog-add]");if(add){addToBag(add.dataset.dialogAdd);document.getElementById("productDialog").close()}});
+    const productPreviewContent=document.getElementById("productDialogContent");
+    const togglePhotoZoom=card=>{if(!card)return;const zoomed=card.classList.toggle("is-zoomed");card.setAttribute("aria-pressed",String(zoomed));};
+    let lastPhotoTap={card:null,time:0},suppressPhotoDblClickUntil=0;
+    productPreviewContent.addEventListener("pointerup",event=>{if(event.pointerType!=="touch")return;const card=event.target.closest(".dialog-photo-card");if(!card)return;const now=Date.now();if(lastPhotoTap.card===card&&now-lastPhotoTap.time<420){event.preventDefault();togglePhotoZoom(card);suppressPhotoDblClickUntil=now+500;lastPhotoTap={card:null,time:0};}else lastPhotoTap={card,time:now};});
+    productPreviewContent.addEventListener("dblclick",event=>{const card=event.target.closest(".dialog-photo-card");if(card&&Date.now()>suppressPhotoDblClickUntil)togglePhotoZoom(card);});
+    productPreviewContent.addEventListener("keydown",event=>{const card=event.target.closest(".dialog-photo-card");if(card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();togglePhotoZoom(card);}if(event.key==="Escape"){productPreviewContent.querySelectorAll(".dialog-photo-card.is-zoomed").forEach(togglePhotoZoom);}});
+    productPreviewContent.addEventListener("click",event=>{const mode=event.target.closest("[data-preview-mode]");if(mode&&!mode.disabled){showProductPreviewMode(mode);return;}const tryon=event.target.closest("[data-personal-tryon]");if(tryon){beginPersonalTryOn(tryon.dataset.personalTryon);return;}const add=event.target.closest("[data-dialog-add]");if(add){addToBag(add.dataset.dialogAdd);document.getElementById("productDialog").close()}});
     document.getElementById("productClose").addEventListener("click",()=>document.getElementById("productDialog").close());
     document.getElementById("bagToggle").addEventListener("click",()=>document.getElementById("cartDialog").showModal());
     document.getElementById("cartClose").addEventListener("click",()=>document.getElementById("cartDialog").close());
@@ -1509,7 +1511,7 @@ body{font-size:16px}
     'WhatsApp':`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#25d366"/><path fill="#fff" d="M13 36.5 14.8 30A16 16 0 1 1 21 36l-8 2.4Zm8-4.3c5.3 1.5 10.9-1.6 12.4-6.9 1.5-5.3-1.6-10.9-6.9-12.4-5.3-1.5-10.9 1.6-12.4 6.9-.7 2.4-.4 4.9.8 7.1l-1.1 4.1 4.2-1.2c.9.9 1.9 1.5 3 1.8Z"/><path fill="#25d366" d="M20 18.2c.3-.7.7-.7 1.1-.7h.7c.2 0 .5.1.7.6l1 2.4c.1.3.1.6-.1.8l-.8 1c-.2.2-.2.5 0 .8.8 1.3 1.9 2.3 3.3 3 .3.2.6.1.8-.1l1-1.2c.2-.3.5-.3.8-.2l2.3 1.1c.3.2.5.4.5.7 0 .4-.3 1.6-1.1 2.2-.7.7-1.8 1-2.8.8-1.1-.2-2.5-.8-4.3-1.9-2.2-1.4-3.8-3.7-4.2-4.4-.4-.7-1-2.2-.9-3.3.1-.9.6-1.5 1-1.6Z"/></svg>`,
     'Instagram':`<svg viewBox="0 0 48 48"><defs><linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffdc80"/><stop offset=".42" stop-color="#f77737"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#515bd4"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="13" fill="url(#instagramGradient)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg>`,
     'YouTube':`<svg viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="9" fill="#ff0033"/><path d="m20 17 12 7-12 7V17Z" fill="#fff"/></svg>`,
-    'Facebook':`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0866ff"/><path fill="#fff" d="M27.1 40V26h4.7l.7-5.5h-5.4V17c0-1.6.5-2.7 2.8-2.7h2.9V9.4c-.5-.1-2.3-.2-4.3-.2-4.3 0-7.3 2.6-7.3 7.5v3.8h-4.9V26h4.9v14h5.9Z"/></svg>`
+    'Facebook':`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0866ff"/><path fill="#fff" d="M27.1 40V26h4.7l.7-5.5h-5.4V17c0-1.6.5-2.7 2.8-2.7h2.9V9.4c-.5-.1-2.3-.2-4.3-.2-4.3 0-7.3 2.6-7.3 7.5v3.8h-4.9V26h4.9v14h5.9Z"/></svg>`,
     'Pinterest':`<svg viewBox="0 0 48 48" role="img" aria-label="Pinterest"><circle cx="24" cy="24" r="22" fill="#e60023"/><text x="24" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#fff">P</text></svg>`,
   };
   for(const link of document.querySelectorAll('.social-links-large a')){
@@ -1522,5 +1524,44 @@ body{font-size:16px}
 })();
 </script>
 
+<script>
+(()=>{
+  const videos=[
+    {id:"yn2OVO1eT0s",title:"வலியை மறப்போம் மீண்டும் வாங்கி வலிமை ஆவோம்"},
+    {id:"tHkXHjF_4Lc",title:"பயப்படாதீங்க விலை குறைந்து விடும்"},
+    {id:"7iRjaF0A0XE",title:"எதிர்காலம் வரும் வரை kathiruppom"},
+    {id:"jGHpe5a8oXc",title:"வாங்க சாயல்குடி அய்யனார் ஜூவல்லரிக்கு"},
+    {id:"UAizVsUO5bY",title:"December 8 பெரிய மாற்றம்"}
+  ];
+  const section=document.getElementById("popular-shorts"),title=document.getElementById("shortsNowPlaying"),status=document.getElementById("shortsPlaybackStatus");
+  if(!section||!title||!status)return;
+  let player=null,active=0,visible=false,apiRequested=false;
+  function showTitle(){title.textContent=`${active+1} / ${videos.length} · ${videos[active].title}`;}
+  function play(index){active=(index+videos.length)%videos.length;showTitle();if(player){player.mute();player.loadVideoById(videos[active].id);}}
+  function createPlayer(){
+    if(!visible||player||!window.YT||!window.YT.Player)return;
+    player=new YT.Player("shortsPlayer",{videoId:videos[active].id,playerVars:{controls:1,playsinline:1,rel:0,enablejsapi:1},events:{
+      onReady:event=>{event.target.mute();if(visible)event.target.playVideo();status.textContent="Muted playback starts automatically. Use the player sound control to turn sound on.";},
+      onStateChange:event=>{if(event.data===YT.PlayerState.ENDED)play(active+1);},
+      onError:()=>{status.textContent="This video could not be loaded. Use the YouTube channel link below to watch it.";}
+    }});
+  }
+  function loadApi(){
+    if(window.YT&&window.YT.Player){createPlayer();return;}
+    if(apiRequested)return;
+    apiRequested=true;
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{if(typeof previous==="function")previous();createPlayer();};
+    const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.async=true;script.onerror=()=>{status.textContent="The YouTube player could not load. Check your connection and try again.";};document.head.append(script);
+  }
+  document.getElementById("shortsPrevious")?.addEventListener("click",()=>play(active-1));
+  document.getElementById("shortsNext")?.addEventListener("click",()=>play(active+1));
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);if(visible){loadApi();if(player)player.playVideo();}else if(player)player.pauseVideo();},{threshold:.45});
+    observer.observe(section);
+  }else{visible=true;loadApi();}
+  showTitle();
+})();
+</script>
 </body>
 </html>

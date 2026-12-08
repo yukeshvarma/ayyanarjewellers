@@ -1,15 +1,13 @@
 {
-  "replaceCatalogue": true,
-  "deletedIds": [
-    "AJ-001"
-  ],
+  "replaceCatalogue": false,
+  "deletedIds": [],
   "products": [
     {
       "id": "AJ-001",
       "sku": "AJ-G-01",
       "name": "NECKLACE",
       "metal": "gold",
-      "categoryId": "necklace",
+      "categoryId": "necklaces",
       "quantity": 1,
       "weightGrams": 12.08,
       "wastagePercent": 8,
@@ -17,31 +15,11 @@
       "makingChargePerGram": 0,
       "discountPercent": 1.5,
       "gstPercent": 3,
-      "image": "assets/products/necklace-product-1-3d-style.png",
-      "model": "assets/products/necklace-product-1.png",
-      "model3d": "assets/products/necklace-product-1-model-3d-style.png",
+      "image": "assets/products/necklace-product-1.png",
+      "model": "assets/products/necklace-model-1.png",
+      "extraImage": "assets/products/necklace-view-3d-style.png",
       "detail": "HUID-ZXRGHT",
       "note": "12.08",
-      "hsn": "7113"
-    },
-    {
-      "id": "AJ-GOLD-002",
-      "sku": "AJ-R-002",
-      "name": "RING",
-      "metal": "gold",
-      "categoryId": "ring",
-      "quantity": 1,
-      "weightGrams": 4,
-      "wastagePercent": 12,
-      "makingCharges": 500,
-      "makingChargePerGram": 0,
-      "discountPercent": 1.5,
-      "gstPercent": 3,
-      "image": "assets/products/ring-r1-3d-style.png",
-      "model": "assets/products/ring-model-r1.png",
-      "model3d": "assets/products/ring-model-r1-3d-style.png",
-      "detail": "22K hallmark JUMBA2614505",
-      "note": "",
       "hsn": "7113"
     }
   ]
