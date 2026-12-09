@@ -4,14 +4,14 @@ Official target website: **https://ayyanarjewellerssayalgudi.netlify.app/**
 
 ## What's included
 
-- `index.html` - jewellery catalogue, live Thangamayil gold/silver rates, bilingual sections, voice-enabled customer assistant (browser speech support required), savings scheme calculator, old-gold estimate, contact links and leadership.
+- `index.html` - jewellery catalogue, live OroPocket gold/silver buy quotes, bilingual sections, voice-enabled customer assistant (browser speech support required), savings scheme calculator, old-gold estimate, contact links and leadership.
 - `scheme-poster-details.jpeg` - original Tamil promotional poster, preserved unchanged.
 - `scheme-poster-aj-concept.webp` - **approved illustrative** poster graphic with a black-background AJ monogram and gift box. It is not the source of the business terms; use the unedited poster for exact conditions.
 - `bridal-concept-approved.webp` - AI-generated bridal visual selected for the site. **Not a celebrity endorsement**.
-- `admin.html` - local product editor to export `products.json`, plus a Surabi market monitor with its public page, browser alerts, 22K chart, weekly/monthly comparisons and CSV export. Daily Thangamayil rates load automatically. **Not an authenticated database/admin portal**. Rate history is stored only in that browser.
+- `admin.html` - local product editor to export `products.json`, plus a Surabi market monitor with its public page, browser alerts, 22K chart, weekly/monthly comparisons and CSV export. OroPocket's public buy quotes load and refresh automatically; daily rate changes do not require a site deploy. **Not an authenticated database/admin portal**. Rate history is stored only in that browser.
 - `products.json` - published products, removed IDs and whether to hide the illustrative built-in catalogue.
 - `rates.json` - last-resort backup rates used only if the live rate service is unavailable. It is not used for routine daily rate updates.
-- `netlify/functions/thangamayil-rates.mjs` - reads the published rates from Thangamayil’s public homepage for the website and product editor.
+- `netlify/functions/thangamayil-rates.mjs` - fetches OroPocket’s public no-key rates API for the website and product editor.
 - `google04118ca32b07924e.html` - exact Google Search Console HTML-file verification.
 - `sitemap.xml`, `robots.txt`, `netlify.toml` - crawler and hosting configuration.
 
@@ -35,7 +35,7 @@ Official target website: **https://ayyanarjewellerssayalgudi.netlify.app/**
 6. To remove an item, use **Remove** in the editor and export again. For built-in example designs, enter its ID under **Remove existing design ID** and export.
 7. If you want only your real inventory (not the demo products), select **Show only products from products.json** and publish your full product set.
 
-**Price calculation (per piece)**: metal weight × current Thangamayil per-gram rate (22K for gold products, silver for silver products) + wastage percentage of metal price + making charges, minus discount on the subtotal, plus GST on the discounted value. Rates refresh automatically; daily rate changes do not require downloading `rates.json` or redeploying the website. Product prices recalculate when the page loads. New or edited inventory still requires exporting and publishing `products.json`.
+**Price calculation (per piece)**: metal weight × current OroPocket buy quote per gram (22K and 18K are calculated from the 24K gold quote by purity; silver uses its live quote) + wastage percentage of metal price + making charges, minus discount on the subtotal, plus GST on the discounted value. Rates refresh automatically; daily rate changes do not require downloading `rates.json` or redeploying the website. Product prices recalculate when the page loads. New or edited inventory still requires exporting and publishing `products.json`.
 
 **Example of a silver product**:
 
@@ -79,7 +79,7 @@ The voice controls use native browser speech recognition and speech synthesis an
 
 ## Publishing notes
 
-- The homepage and product editor load rates from Thangamayil’s [public rate board](https://www.thangamayil.com/). The Netlify function reads the posted rate text; if Thangamayil changes its page format, the parser may need an update. `rates.json` is only a fallback for outages. The separate Surabi Market Watch lets you save local snapshots for comparison; those snapshots do not affect product prices.
+- The homepage and product editor fetch OroPocket's [public prices API](https://api.oropocket.com/public/prices). Its [documentation](https://blog.oropocket.com/free-gold-silver-price-api-india/) says no key is required, quotes are in INR per gram and exclude GST, and the best-effort endpoint is limited to 10 requests per minute per IP. The Netlify function caches the feed for 60 seconds. The feed is a buy quote rather than a neutral benchmark; it may differ from Thangamayil's or Ayyanar's retail rate. `rates.json` is a fallback snapshot only. Daily rate changes load automatically and do not require editing the date or redeploying. The separate Surabi Market Watch lets you save local snapshots for comparison; those snapshots do not affect product prices.
 - Don't publish fictional shop items as if they are available stock. Replace/disable the original illustrative catalogue when your actual inventory is ready.
 - The **“1 lakh+ beneficiaries”** figure is attributed to the business and is not independently verified.
 - An AI-generated bridal illustration is not evidence of any celebrity collaboration or endorsement.

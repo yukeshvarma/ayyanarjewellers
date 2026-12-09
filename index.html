@@ -579,7 +579,7 @@ body{font-size:16px}
   <div class="brand-ribbon" role="region" aria-label="Ayyanar Jewellers traditions and values"><div class="brand-ribbon-track"><span>Ayyanar Jewellers · Sayalgudi · Since 1989 · Tradition at heart · Gold with devotional meaning · Made for the moments you keep</span><span aria-hidden="true">Ayyanar Jewellers · Sayalgudi · Since 1989 · Tradition at heart · Gold with devotional meaning · Made for the moments you keep</span></div></div>
 
   <main id="top">
-    <section class="rates-band" id="gold-rates" aria-labelledby="ratesTitle"><div class="rates-inner"><div class="rates-copy"><p class="eyebrow">Published rates · Thangamayil</p><h2 id="ratesTitle">Gold and silver rates, as posted.</h2><p>Product estimates update from the published 22K gold and silver rates.</p></div><article class="rate-card thangamayil-rate-card"><h3 class="rate-title"><span>THANGAMAYIL RATE BOARD</span><span>Live source</span></h3><div class="thangamayil-live-grid" aria-live="polite"><div><span>22K Gold · 1g</span><strong data-thangamayil-rate="gold22k">Loading…</strong></div><div><span>24K Gold · 1g</span><strong data-thangamayil-rate="gold24k">Loading…</strong></div><div><span>18K Gold · 1g</span><strong data-thangamayil-rate="gold18k">Loading…</strong></div><div><span>Silver · 1g</span><strong data-thangamayil-rate="silver">Loading…</strong></div></div><div class="rate-source"><a href="https://www.thangamayil.com/" target="_blank" rel="noopener noreferrer">Open source page ↗</a></div></article></div></section>
+    <section class="rates-band" id="gold-rates" aria-labelledby="ratesTitle"><div class="rates-inner"><div class="rates-copy"><p class="eyebrow">Live buy quotes · OroPocket</p><h2 id="ratesTitle">Gold and silver rates, as posted.</h2><p>Product estimates use OroPocket’s live gold and silver buy quotes. 22K and 18K gold values are calculated from its 24K quote by purity.</p></div><article class="rate-card thangamayil-rate-card"><h3 class="rate-title"><span>OROPOCKET LIVE BUY QUOTES</span><span>Live source</span></h3><div class="thangamayil-live-grid" aria-live="polite"><div><span>22K Gold · 1g (purity-converted)</span><strong data-thangamayil-rate="gold22k">Loading…</strong></div><div><span>24K Gold · 1g (buy quote)</span><strong data-thangamayil-rate="gold24k">Loading…</strong></div><div><span>18K Gold · 1g (purity-converted)</span><strong data-thangamayil-rate="gold18k">Loading…</strong></div><div><span>Silver · 1g (buy quote)</span><strong data-thangamayil-rate="silver">Loading…</strong></div></div><div class="rate-source"><span id="liveRateStatus">Loading the latest live buy quotes…</span><a href="https://blog.oropocket.com/free-gold-silver-price-api-india/" target="_blank" rel="noopener noreferrer">About this quote ↗</a></div></article></div></section>
 
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-inner">
@@ -735,7 +735,7 @@ body{font-size:16px}
     let bag = [];
     let toastTimer;
     const formatRupees = value => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(value);
-    let shopRates = {gold22k:11440,gold24k:12480,gold18k:9360,silver:165,updatedAt:"Rate not yet loaded",source:"https://www.thangamayil.com/"};
+    let shopRates = {"gold22k":12224.69,"gold24k":13332.39,"gold18k":10009.3,"silver":163.56,"updatedAt":"09 Dec 2026, 3:25 pm IST","quoteAt":"2026-12-09T09:55:00.249Z","fetchedAt":"2026-12-09T09:55:00.249Z","source":"https://blog.oropocket.com/free-gold-silver-price-api-india/","sourceName":"OroPocket public live buy quote","apiSource":"https://api.oropocket.com/public/prices"};
     let ratesResolved = false, rateLoadFailed = false;
     function itemPriceBreakdown(item){
       const weight=Number(item.weightGrams||0), qty=Math.max(1,Number(item.quantity||1));
@@ -800,11 +800,18 @@ body{font-size:16px}
         renderCatalog();
       }catch(e){console.warn('Product inventory not loaded',e);}
     }
+    function formatRate(value){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(value);}
     function displayLiveRates(incoming){
-      const liveSource=incoming.live!==false;
       for(const [key,value] of Object.entries({gold22k:shopRates.gold22k,gold24k:shopRates.gold24k,gold18k:shopRates.gold18k,silver:shopRates.silver})){
         const node=document.querySelector(`[data-thangamayil-rate="${key}"]`);
-        if(node)node.textContent=liveSource&&value>0?formatRupees(value):'-';
+        if(node)node.textContent=value>0?formatRate(value):'—';
+      }
+      const status=document.getElementById('liveRateStatus');
+      if(status){
+        const boardTime=incoming.live===false?'Saved quote snapshot; it may be outdated.':incoming.updatedAt?`Quote generated ${incoming.updatedAt}`:'Quote time not shown';
+        const checked=incoming.fetchedAt?` Source checked ${new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(incoming.fetchedAt))} IST.`:'';
+        const live=incoming.live===false?('Saved OroPocket quote · '+(incoming.updatedAt||'time not shown')):'Live OroPocket buy quote.';
+        status.textContent=`${live} ${boardTime}.${checked} The quote excludes GST. 22K and 18K use purity conversions from 24K. Ayyanar retail rates and making charges may differ.`;
       }
     }
     async function loadPublishedRates(){
@@ -815,24 +822,43 @@ body{font-size:16px}
         if(!(Number(incoming.gold22k)>0&&Number(incoming.silver)>0))throw new Error('Live response did not include 22K gold and silver rates.');
         for(const key of ['gold22k','gold24k','gold18k','silver'])if(Number(incoming[key])>0)shopRates[key]=Number(incoming[key]);
         shopRates.updatedAt=String(incoming.updatedAt||'Update time not shown');
-        shopRates.source=String(incoming.source||'https://www.thangamayil.com/');
+        shopRates.source=String(incoming.source||'https://blog.oropocket.com/free-gold-silver-price-api-india/');
+        shopRates.sourceName=String(incoming.sourceName||'OroPocket public live buy quote');
         SHOP_916_RATE=shopRates.gold22k;SHOP_RATE_DATE=shopRates.updatedAt;window.__ayyanarGoldRate=shopRates.gold22k;
         ratesResolved=true;rateLoadFailed=false;
         displayLiveRates(incoming);
         renderCatalog();
       }catch(liveError){
-        console.warn('Could not refresh Thangamayil rates',liveError);
-        ratesResolved=true;rateLoadFailed=true;SHOP_RATE_DATE='Rate unavailable';
-        displayLiveRates({...shopRates,live:false});
-        renderCatalog();
+        console.warn('Could not refresh OroPocket rates',liveError);
+        try{
+          const response=await fetch('./rates.json',{cache:'no-store'}); if(!response.ok)throw liveError;
+          const backup=await response.json();
+          for(const key of ['gold22k','gold24k','gold18k','silver'])if(Number(backup[key])>0)shopRates[key]=Number(backup[key]);
+          shopRates.updatedAt=String(backup.updatedAt||'Saved backup rate');
+          shopRates.fetchedAt=String(backup.fetchedAt||'');
+          shopRates.source=String(backup.source||'https://blog.oropocket.com/free-gold-silver-price-api-india/');
+          shopRates.sourceName=String(backup.sourceName||'OroPocket public live buy quote');
+          SHOP_916_RATE=shopRates.gold22k;SHOP_RATE_DATE=shopRates.updatedAt;window.__ayyanarGoldRate=shopRates.gold22k;
+          ratesResolved=true;rateLoadFailed=false;
+          displayLiveRates({...shopRates,live:false});
+          renderCatalog();
+        }catch(backupError){
+          ratesResolved=true;rateLoadFailed=true;renderCatalog();
+          const status=document.getElementById('liveRateStatus');
+          if(status)status.textContent='OroPocket source could not be reached. The saved rate snapshot may be outdated; confirm today’s quote before purchase.';
+          console.warn('No saved rate backup available',backupError);
+        }
       }
     }
     loadPublishedProducts();loadPublishedRates();
+    // Refresh quotes every 15 minutes while the page is visible; no daily deploy is needed.
+    window.setInterval(()=>{if(document.visibilityState==='visible')loadPublishedRates();},15*60*1000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadPublishedRates();});
 
-    function showToast(message) { const toast=document.getElementById("toast"); toast.textContent=message; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2600); }
-    let SHOP_916_RATE = 11440; // Replaced with Thangamayil's published 22K rate when the live rate function responds.
-    let SHOP_RATE_DATE = "Waiting for Thangamayil rate";
-    const SHOP_RATE_SOURCE = "https://www.thangamayil.com/";
+        function showToast(message) { const toast=document.getElementById("toast"); toast.textContent=message; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2600); }
+    let SHOP_916_RATE = 12224.69; // Saved OroPocket 24K buy quote converted to 22K purity; replaced by the live quote. // Saved 24K buy quote converted to 22K purity; replaced by the live quote.
+    let SHOP_RATE_DATE = "09 Dec 2026, 3:25 pm IST";
+    const SHOP_RATE_SOURCE = "https://blog.oropocket.com/free-gold-silver-price-api-india/";
     const VAPI_PUBLIC_API_KEY = "";
     const VAPI_ASSISTANT_ID = "";
     
@@ -844,7 +870,7 @@ body{font-size:16px}
       aiMessages.append(message); aiMessages.scrollTop=aiMessages.scrollHeight; return message;
     }
     function showPriceInvoice(raw,grams,wastagePercent,discountPercent) {
-      if(!ratesResolved||rateLoadFailed){addChatMessage("The current Thangamayil rate is unavailable. Please check its rate board or contact the shop before estimating.");return;}
+      if(!ratesResolved||rateLoadFailed){addChatMessage("The current OroPocket quote is unavailable. Please use the source link above or contact the shop before estimating.");return;}
       const roundMoney=value=>Math.round((value+Number.EPSILON)*100)/100;
       const money=value=>new Intl.NumberFormat("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
       const lineTotal=roundMoney(grams*SHOP_916_RATE*(1+wastagePercent/100));
@@ -896,7 +922,7 @@ body{font-size:16px}
     function voiceRuntimeSystemPrompt(){
       const catalogue=allProducts.slice(0,60).map(product=>(product.category||product.categoryId)+": "+product.name+" - "+(product.detail||"Ayyanar Jewellers design")+(product.weightGrams?" · listed weight "+product.weightGrams+" g":"")).join("; ");
       return "You are Ayyanar Jewellers's warm, concise Customer Care and Virtual Stylist. Ask one focused question at a time, be positive, and never pressure the customer. The shop has served customers since 1989 and respects the devotional meaning and traditions associated with gold.\n\n"+
-        "GOLD RATE AND PRICE ESTIMATES: Use the latest rate loaded from Thangamayil, dated "+SHOP_RATE_DATE+": 22K/916 is ₹"+SHOP_916_RATE.toLocaleString("en-IN")+" per gram. Rates are fetched from the published rate board when the page opens and product card estimates recalculate from that rate. Explain that this is an estimate and the final shop price must be confirmed before purchase. For a jewellery weight strictly below 5 g, calculate grams × 22K/916 rate × 1.17, subtract a 1% discount, then add 3% GST. For a weight strictly above 6 g, calculate grams × 22K/916 rate × 1.125, subtract a 2% discount, then add 3% GST. Split GST as 1.5% CGST and 1.5% SGST if asked. For 5 g through 6 g inclusive, say the website has no estimate rule and ask the customer to confirm with the shop. Say the final number clearly in rupees. Making charges and stone charges are not included. All figures are indicative estimates, not a final invoice. When a weight and item are provided, answer directly with the estimate instead of only describing the formula.\n\n"+
+        "GOLD RATE AND PRICE ESTIMATES: Use the latest rate loaded from OroPocket, dated "+SHOP_RATE_DATE+": 22K/916 is ₹"+SHOP_916_RATE.toLocaleString("en-IN")+" per gram. Rates are fetched from the public buy quote when the page opens and refreshes it every 15 minutes while the page is open. 22K/18K values are purity conversions from the 24K buy quote; it is not Ayyanar’s retail rate. Explain that this is an estimate and the final shop price must be confirmed before purchase. For a jewellery weight strictly below 5 g, calculate grams × 22K/916 rate × 1.17, subtract a 1% discount, then add 3% GST. For a weight strictly above 6 g, calculate grams × 22K/916 rate × 1.125, subtract a 2% discount, then add 3% GST. Split GST as 1.5% CGST and 1.5% SGST if asked. For 5 g through 6 g inclusive, say the website has no estimate rule and ask the customer to confirm with the shop. Say the final number clearly in rupees. Making charges and stone charges are not included. All figures are indicative estimates, not a final invoice. When a weight and item are provided, answer directly with the estimate instead of only describing the formula.\n\n"+
         "PHOTO STYLING: Customer photos are analyzed on their device. You never receive the original photo; you may receive a short summary of approximate face or hand proportions, visible skin-tone palette, and the selected design. Use only that summary for a kind, specific styling suggestion. Lighting affects these estimates. Never claim identity recognition, exact sizing, or guaranteed fit. If a photo summary is provided, describe the visible styling context positively and suggest one suitable design.\n\n"+
         "WEBSITE ACTIONS: Customers can ask to show or change a catalogue design. The website can open its model photo or replace the selected design in an existing on-device try-on preview. Explain that the preview is approximate, not a measured fit. Suggest only items from the current catalogue below and never invent weights, purity, stock, or other product details.\n\n"+
         "SUPPORT: Live transfer and ticket-system access are not configured. Never claim to transfer a call or update a ticket. Never request passwords, one-time codes, or payment-card details.\n\nCURRENT AYYANAR CATALOGUE: "+catalogue;
@@ -941,7 +967,7 @@ body{font-size:16px}
       if(!asksPrice)return false;
       if(grams===null){
         if(/rate|today|per gram|916|22k|22 k|24k|24 k|gold rate|gold price/.test(lower)){
-          addChatMessage("Thangamayil published rate board: 22K/916 ₹"+SHOP_916_RATE.toLocaleString("en-IN")+" per gram, updated "+SHOP_RATE_DATE+". The page refreshes this rate automatically when opened; please confirm the final quote with Ayyanar Jewellers. <a href=\""+SHOP_RATE_SOURCE+"\" target=\"_blank\" rel=\"noreferrer\">Rate source ↗</a>","assistant",true);
+          addChatMessage("OroPocket live buy quote: 22K/916 ₹"+SHOP_916_RATE.toLocaleString("en-IN")+" per gram, updated "+SHOP_RATE_DATE+". The page loads this quote automatically and refreshes it every 15 minutes while open; please confirm the final quote with Ayyanar Jewellers. <a href=\""+SHOP_RATE_SOURCE+"\" target=\"_blank\" rel=\"noreferrer\">Rate source ↗</a>","assistant",true);
         }else addChatMessage("What is the approximate jewellery weight in grams?");
         return true;
       }
@@ -1052,8 +1078,8 @@ body{font-size:16px}
       const weightMatch=extractWeightGrams(lower);
       const asksPrice=/price|cost|quote|estimate|how much|rate/.test(lower);
       if(asksPrice||weightMatch){
-        if(!ratesResolved||rateLoadFailed){addChatMessage("The current Thangamayil rate is unavailable. Please check its rate board or contact the shop before estimating.");return;}
-        if(!weightMatch&&/rate|today|per gram|916|22k|22 k/.test(lower)){addChatMessage(`The product estimate uses Thangamayil’s published 22K/916 rate of ₹${SHOP_916_RATE.toLocaleString("en-IN")}/g, updated ${SHOP_RATE_DATE}. The site refreshes the rate automatically when opened. Please confirm the final quote with Ayyanar before purchase. <a href="${SHOP_RATE_SOURCE}" target="_blank" rel="noreferrer">Open Thangamayil rate board ↗</a>`,"assistant",true);return;}
+        if(!ratesResolved||rateLoadFailed){addChatMessage("The current OroPocket rate is unavailable. Please check its rate board or contact the shop before estimating.");return;}
+        if(!weightMatch&&/rate|today|per gram|916|22k|22 k/.test(lower)){addChatMessage(`The product estimate converts OroPocket’s live 24K buy quote to 22K/916 purity at ₹${SHOP_916_RATE.toLocaleString("en-IN")}/g before GST, updated ${SHOP_RATE_DATE}. This third-party buy quote may differ from Ayyanar’s retail rate. The site loads it on opening and refreshes it every 15 minutes while open. Please confirm the final quote with Ayyanar before purchase. <a href="${SHOP_RATE_SOURCE}" target="_blank" rel="noreferrer">OroPocket quote details ↗</a>`,"assistant",true);return;}
         if(!weightMatch){addChatMessage("Sure-what is the approximate weight in grams? I use the Chennai 22K (916) reference rate with Ayyanar's margin bands.");return;}
         const grams=weightMatch;
         if(grams<5){showPriceInvoice(text,grams,17,1);return;}
@@ -1450,7 +1476,7 @@ body{font-size:16px}
     <div><label for="schemeFrequency" id="schemeFrequencyLabel">Payment frequency / தொகை செலுத்தும் காலம்</label><select id="schemeFrequency"><option value="daily">Daily / தினசரி</option><option value="weekly">Weekly / வாராந்திர</option><option value="monthly">Monthly / மாதாந்திர</option><option value="gold">Gold goal / தங்க இலக்கு</option></select></div>
   </div>
   <div class="scheme-form-grid">
-    <div><label for="schemeRate">22K gold reference rate / gram (₹)</label><input id="schemeRate" type="number" min="1" step="0.01" value="11440" /></div>
+    <div><label for="schemeRate">22K gold reference rate / gram (₹)</label><input id="schemeRate" type="number" min="1" step="0.01" value="12221.47" /></div>
     <div><label for="schemeGoal">Desired gold weight / இலக்கு தங்கம் (grams)</label><input id="schemeGoal" type="number" min="0" step="0.1" value="10" /></div>
   </div>
   <div class="scheme-result" aria-live="polite"><strong id="schemeTotal">₹0</strong><div id="schemeBreakdown"></div><div id="schemeBenefit"></div><div id="schemeGoalPayment"></div></div>
@@ -1498,7 +1524,7 @@ body{font-size:16px}
     const summary=`Hello, I am interested in ${p.name}. Frequency: ${goalMode?'goal / daily':freq}, payment ${money(contribution)}, total invested ${money(invested)}, estimated gold ${grams(weight)} at ${money(goldRate)} reference. Please confirm current terms.`;
     el('schemeWhatsapp').href='https://wa.me/919363738269?text='+encodeURIComponent(summary);
   }
-  function open(plan){active=plan;const p=plans[active];el('schemeHeading').textContent=p.name;el('schemeSummary').textContent=p.description;frequency.querySelectorAll('option').forEach(option=>{option.hidden=option.value!=='gold'&&!p.periods[option.value];});frequency.value=active==='soubhagiyam'?'monthly':'daily';rate.value=window.__ayyanarGoldRate||11440;calculate();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+  function open(plan){active=plan;const p=plans[active];el('schemeHeading').textContent=p.name;el('schemeSummary').textContent=p.description;frequency.querySelectorAll('option').forEach(option=>{option.hidden=option.value!=='gold'&&!p.periods[option.value];});frequency.value=active==='soubhagiyam'?'monthly':'daily';rate.value=window.__ayyanarGoldRate||12224.69;calculate();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
   // Capture prevents the older toast-only handler from also triggering.
   document.addEventListener('click',event=>{const btn=event.target.closest('[data-plan]');if(!btn)return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();const text=btn.dataset.plan.toLowerCase();open(text.includes('amudha')?'amudha':text.includes('aishwaryam')?'aishwaryam':text.includes('soubhagiyam')?'soubhagiyam':'special');},true);
   el('schemeClose').addEventListener('click',()=>dialog.close());
@@ -1520,7 +1546,7 @@ body{font-size:16px}
   // Separate design concept from source terms.
   const labels=document.querySelectorAll('.scheme-posters figcaption'); if(labels.length>1)labels[1].textContent='Illustrative AJ / gift-box redesign · read original for exact Tamil terms';
   const meta=document.querySelector('meta[name="google-site-verification"]'); if(meta&&meta.content==='YOUR_UNIQUE_CODE')meta.remove();
-  // Product price cards refresh from the Netlify function that reads Thangamayil's published rate board.
+  // Product price cards load OroPocket's public quote through Netlify and refresh while the page stays open.
 })();
 </script>
 

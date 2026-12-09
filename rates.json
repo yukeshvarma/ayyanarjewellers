@@ -1,8 +1,12 @@
 {
-  "gold22k": 12100,
-  "gold24k": 13200,
-  "gold18k": 9900,
-  "silver": 175,
-  "updatedAt": "05/12/26 5:57 PM",
-  "source": "https://www.thangamayil.com/"
+  "gold22k": 12224.69,
+  "gold24k": 13332.39,
+  "gold18k": 10009.3,
+  "silver": 163.56,
+  "updatedAt": "09 Dec 2026, 3:25 pm IST",
+  "quoteAt": "2026-12-09T09:55:00.249Z",
+  "fetchedAt": "2026-12-09T09:55:00.249Z",
+  "source": "https://blog.oropocket.com/free-gold-silver-price-api-india/",
+  "sourceName": "OroPocket public live buy quote",
+  "apiSource": "https://api.oropocket.com/public/prices"
 }
