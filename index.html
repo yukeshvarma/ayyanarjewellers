@@ -524,14 +524,28 @@ body{font-size:16px}
 .social-links-large a::before{content:none}
 .social-brand-icon{display:grid;place-items:center;width:56px;height:56px;flex:none}
 .social-brand-icon svg{display:block;width:48px;height:48px}
-.popular-shorts-section .short-player-layout{display:grid;grid-template-columns:minmax(210px,340px) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+.popular-shorts-section .short-player-layout{display:grid;grid-template-columns:minmax(210px,340px) minmax(240px,340px);gap:24px;align-items:start;justify-content:center;margin-top:22px}
 .popular-shorts-section .short-player-frame{width:100%;max-width:340px;aspect-ratio:9/16;overflow:hidden;border:1px solid #dec89e;border-radius:12px;background:#211}
 .popular-shorts-section .short-player-frame iframe{display:block;width:100%;height:100%;border:0}
+.popular-shorts-section .short-player-column,.popular-shorts-section .pinterest-lookbook{width:100%;max-width:340px}
 .popular-shorts-section .short-player-details{max-width:560px}
 .popular-shorts-section .short-player-details h3{margin:8px 0 14px;color:#49351b;font:500 clamp(22px,3vw,34px)/1.25 var(--serif)}
 .popular-shorts-section .short-player-details p{color:#76694f;font-size:13px;line-height:1.7}
 .popular-shorts-section .short-player-controls{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:760px){.popular-shorts-section .short-player-layout{grid-template-columns:minmax(0,1fr);justify-items:center}.popular-shorts-section .short-player-details{width:100%;max-width:420px}}
+.pinterest-lookbook{padding:14px;border:1px solid #dec89e;border-radius:14px;background:#fff9ec;box-shadow:0 10px 28px rgba(83,63,31,.09)}
+.pinterest-lookbook-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.pinterest-lookbook-head h3{margin:0;color:#49351b;font:600 19px var(--serif)}
+.pinterest-lookbook-head span{color:#9a1b2c;font-size:11px;font-weight:700;white-space:nowrap}
+.pinterest-pin-link{position:relative;display:block;overflow:hidden;aspect-ratio:9/16;border-radius:10px;background:#eee2cc;color:#fff}
+.pinterest-pin-link img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.pinterest-pin-link::after{position:absolute;inset:45% 0 0;content:"";background:linear-gradient(transparent,rgba(23,16,9,.78))}
+.pinterest-pin-overlay{position:absolute;z-index:1;right:12px;bottom:12px;left:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:700}
+.pinterest-pin-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#e60023;color:#fff;font:700 25px/1 Georgia,serif}
+.pinterest-lookbook-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:#76694f;font-size:11px}
+.pinterest-slide-controls{display:flex;gap:7px}
+.pinterest-slide-controls button{width:31px;height:29px;border:1px solid #dec89e;border-radius:7px;background:#fff;color:#49351b;cursor:pointer;font-size:16px}
+.pinterest-slide-controls button:hover{background:#f3e4c9}
+@media(max-width:760px){.popular-shorts-section .short-player-layout{grid-template-columns:minmax(0,1fr);justify-items:center}.popular-shorts-section .short-player-column,.popular-shorts-section .pinterest-lookbook{width:100%;max-width:340px}.popular-shorts-section .short-player-details{width:100%;max-width:420px}}
 .scheme-dialog{max-width:min(650px,94vw);width:100%;max-height:90vh;border:1px solid #d6b779;background:#fffaf0;border-radius:17px;overflow-y:auto;padding:25px}
 .scheme-dialog h2{font:600 clamp(24px,4vw,38px) var(--serif);margin:3px 0 8px}
 .scheme-dialog p{font-size:13px;color:#665842;line-height:1.7}
@@ -653,13 +667,23 @@ body{font-size:16px}
   <h2 data-en="Our most popular Shorts" data-ta="எங்கள் பிரபலமான Shorts">Our most popular Shorts</h2>
   <p data-en="Featured videos from our YouTube channel. Playback advances automatically." data-ta="எங்கள் YouTube சேனலில் இருந்து தேர்ந்தெடுக்கப்பட்ட காணொளிகள். காணொளிகள் தானாக அடுத்தடுத்து இயங்கும்.">Featured videos from our YouTube channel. Playback advances automatically.</p>
   <div class="short-player-layout">
-    <div class="short-player-frame"><div id="shortsPlayer" aria-label="Ayyanar Jewellers YouTube Shorts player"></div></div>
-    <div class="short-player-details">
-      <p class="eyebrow">Playing in sequence</p>
-      <h3 id="shortsNowPlaying" aria-live="polite">Preparing video player</h3>
-      <div class="short-player-controls"><button class="btn btn-outline" type="button" id="shortsPrevious">Previous</button><button class="btn" type="button" id="shortsNext">Next</button></div>
-      <p id="shortsPlaybackStatus" role="status">Muted playback starts when this section comes into view. Use the YouTube player to turn sound on.</p>
+    <div class="short-player-column">
+      <div class="short-player-frame"><div id="shortsPlayer" aria-label="Ayyanar Jewellers YouTube Shorts player"></div></div>
+      <div class="short-player-details">
+        <p class="eyebrow">Playing in sequence</p>
+        <h3 id="shortsNowPlaying" aria-live="polite">Preparing video player</h3>
+        <div class="short-player-controls"><button class="btn btn-outline" type="button" id="shortsPrevious">Previous</button><button class="btn" type="button" id="shortsNext">Next</button></div>
+        <p id="shortsPlaybackStatus" role="status">Muted playback starts when this section comes into view. Use the YouTube player to turn sound on.</p>
+      </div>
     </div>
+    <aside class="pinterest-lookbook" aria-label="Pinterest jewellery inspiration">
+      <div class="pinterest-lookbook-head"><h3>Pinterest inspiration</h3><span>AJ · Pinterest</span></div>
+      <a class="pinterest-pin-link" id="pinterestSlideLink" href="https://www.pinterest.com/pin/1094515515699782053/" target="_blank" rel="noopener noreferrer" aria-label="Open this jewellery post on Pinterest">
+        <img id="pinterestSlideImage" src="https://i.pinimg.com/736x/19/87/aa/1987aab554b0965e62ad99ec4b4fa790.jpg" alt="Ayyanar Jewellers inspiration from Pinterest" loading="lazy" referrerpolicy="no-referrer">
+        <span class="pinterest-pin-overlay"><span>View this look on Pinterest</span><span class="pinterest-pin-mark" aria-hidden="true">P</span></span>
+      </a>
+      <div class="pinterest-lookbook-foot"><span id="pinterestSlideCount" aria-live="polite">1 / 5 · Changes every 5 seconds</span><span class="pinterest-slide-controls"><button id="pinterestPrevious" type="button" aria-label="Previous Pinterest post">‹</button><button id="pinterestNext" type="button" aria-label="Next Pinterest post">›</button></span></div>
+    </aside>
   </div>
 </section><section class="section contact-section" id="contact"><p class="eyebrow" data-en="Visit our showroom" data-ta="எங்கள் கடைக்கு வருக">Visit our showroom</p><h2 data-en="Contact Ayyanar Jewellers" data-ta="அய்யனார் ஜூவல்லர்ஸ் தொடர்பு">Contact Ayyanar Jewellers</h2><p>10/89, SH 49, Thoothukudi Road, Sayalgudi, Ramanathapuram, Tamil Nadu 623120</p><div class="contact-grid"><div><strong data-en="Call us" data-ta="தொலைபேசி">Call us</strong><p><span aria-hidden="true">☎</span> <a href="tel:+919443178862">94431 78862</a> · <a href="tel:+916383243448">63832 43448</a> · <a href="tel:+919363738269">93637 38269</a></p></div><div><strong>Email</strong><p><span aria-hidden="true">✉</span> <a href="mailto:ayyanarjewellers2017@gmail.com">ayyanarjewellers2017@gmail.com</a></p></div></div><p class="contact-intro" data-en="Call, visit or connect with us through our official channels." data-ta="எங்கள் கடையுடன் தொலைபேசி, சமூக வலைதளம் மற்றும் நேரில் தொடர்பு கொள்ளுங்கள்.">Call, visit or connect with us through our official channels.</p><div class="large-store-mark"><img id="contactBrandMark" alt="Ayyanar Jewellers AJ emblem"/><div><strong>Ayyanar Jewellers</strong><span>Sayalgudi · Since 1989</span></div></div>
     <div class="social-links social-links-large"><a href="https://maps.app.goo.gl/uq76URUip3KGBLuK6" target="_blank" rel="noopener noreferrer">Google Maps</a> <a href="https://wa.me/919363738269" target="_blank" rel="noopener noreferrer">WhatsApp</a> <a href="https://www.instagram.com/reel/Db14E_HT193/" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.youtube.com/channel/UCyF3LJOzrvRjUB2CCyjgZNQ" target="_blank" rel="noopener noreferrer">YouTube</a> <a href="https://www.facebook.com/100024687904780/videos/%E0%AE%9A%E0%AE%BE%E0%AE%AF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF-%E0%AE%85%E0%AE%AF%E0%AF%8D%E0%AE%AF%E0%AE%A9%E0%AE%BE%E0%AE%B0%E0%AF%8D-%E0%AE%9C%E0%AF%82%E0%AE%B5%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%9A%E0%AF%87%E0%AE%A4%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D-%E0%AE%AE%E0%AE%BF%E0%AE%95-%E0%AE%95%E0%AF%81%E0%AE%B1%E0%AF%88%E0%AE%B5%E0%AF%81%E0%AE%A4%E0%AE%BE%E0%AE%A9%E0%AF%8Dphone-94431788629843428169/1397652515608155/" target="_blank" rel="noopener noreferrer">Facebook</a> <a href="https://pin.it/jxx8OGDcP" target="_blank" rel="noopener noreferrer">Pinterest</a></div></section>
@@ -1534,7 +1558,7 @@ body{font-size:16px}
   // Recognizable inline brand marks: no icon font, image download, or third-party library required.
   const socialIcons={
     'Google Maps':`<svg viewBox="0 0 48 48"><path fill="#34a853" d="M24 4C14.6 4 7 11.4 7 20.6c0 11.3 13 22.5 15.4 24.4.9.7 2.2.7 3.1 0C28 43.1 41 31.9 41 20.6 41 11.4 33.4 4 24 4Z"/><path fill="#4285f4" d="M24 4C15.8 4 9 9.8 7.4 17.5l12 4.9L24 4Z"/><path fill="#ea4335" d="M24 4v18.4l15.3-6.2C37.5 9.1 31.3 4 24 4Z"/><path fill="#fbbc04" d="m7.4 17.5 12 4.9L11 34.2c-2.4-4-4-8.4-4-13.6 0-1.1.1-2.1.4-3.1Z"/><circle cx="24" cy="20" r="7" fill="#fff"/><circle cx="24" cy="20" r="4" fill="#4285f4"/></svg>`,
-    'WhatsApp':`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#25d366"/><path fill="#fff" d="M13 36.5 14.8 30A16 16 0 1 1 21 36l-8 2.4Zm8-4.3c5.3 1.5 10.9-1.6 12.4-6.9 1.5-5.3-1.6-10.9-6.9-12.4-5.3-1.5-10.9 1.6-12.4 6.9-.7 2.4-.4 4.9.8 7.1l-1.1 4.1 4.2-1.2c.9.9 1.9 1.5 3 1.8Z"/><path fill="#25d366" d="M20 18.2c.3-.7.7-.7 1.1-.7h.7c.2 0 .5.1.7.6l1 2.4c.1.3.1.6-.1.8l-.8 1c-.2.2-.2.5 0 .8.8 1.3 1.9 2.3 3.3 3 .3.2.6.1.8-.1l1-1.2c.2-.3.5-.3.8-.2l2.3 1.1c.3.2.5.4.5.7 0 .4-.3 1.6-1.1 2.2-.7.7-1.8 1-2.8.8-1.1-.2-2.5-.8-4.3-1.9-2.2-1.4-3.8-3.7-4.2-4.4-.4-.7-1-2.2-.9-3.3.1-.9.6-1.5 1-1.6Z"/></svg>`,
+    'WhatsApp':`<svg viewBox="394 116 172 172"><circle cx="480" cy="202" r="86" fill="#25d366"/><path d="M480 136c-36 0-65 28-65 63 0 12 3 23 9 33l-9 31 32-8c10 6 21 9 33 9 36 0 65-28 65-63s-29-65-65-65z" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M463 173c-3-3-6-3-9-1l-5 5c-3 3-4 7-2 11 7 17 20 30 37 37 4 2 8 1 11-2l4-5c2-3 1-6-2-8l-10-6c-3-2-6-1-8 1l-4 4c-6-3-11-8-14-14l4-4c2-2 3-5 1-8z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`,
     'Instagram':`<svg viewBox="0 0 48 48"><defs><linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffdc80"/><stop offset=".42" stop-color="#f77737"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#515bd4"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="13" fill="url(#instagramGradient)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg>`,
     'YouTube':`<svg viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="9" fill="#ff0033"/><path d="m20 17 12 7-12 7V17Z" fill="#fff"/></svg>`,
     'Facebook':`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0866ff"/><path fill="#fff" d="M27.1 40V26h4.7l.7-5.5h-5.4V17c0-1.6.5-2.7 2.8-2.7h2.9V9.4c-.5-.1-2.3-.2-4.3-.2-4.3 0-7.3 2.6-7.3 7.5v3.8h-4.9V26h4.9v14h5.9Z"/></svg>`,
@@ -1587,6 +1611,34 @@ body{font-size:16px}
     observer.observe(section);
   }else{visible=true;loadApi();}
   showTitle();
+})();
+</script>
+
+<script>
+(()=>{
+  const posts=[
+    {id:"1094515515699782053",image:"https://i.pinimg.com/736x/19/87/aa/1987aab554b0965e62ad99ec4b4fa790.jpg"},
+    {id:"1094515515698142721",image:"https://i.pinimg.com/736x/ec/2c/e0/ec2ce09a1010f05b857a6f1005b00e80.jpg"},
+    {id:"1094515515698142694",image:"https://i.pinimg.com/736x/66/aa/62/66aa6273261910b75bf2ea81f2eae9f9.jpg"},
+    {id:"1094515515698089676",image:"https://i.pinimg.com/736x/ba/b5/ef/bab5efbaa4f26e4521c252ecbd7d2cdb.jpg"},
+    {id:"1094515515698059872",image:"https://i.pinimg.com/736x/dd/40/65/dd40652bbb5b12119848a857ce06080d.jpg"}
+  ];
+  const link=document.getElementById("pinterestSlideLink"),image=document.getElementById("pinterestSlideImage"),count=document.getElementById("pinterestSlideCount");
+  if(!link||!image||!count)return;
+  let active=0;
+  function show(index){
+    active=(index+posts.length)%posts.length;
+    const post=posts[active];
+    link.href=`https://www.pinterest.com/pin/${post.id}/`;
+    image.alt=`Ayyanar Jewellers Pinterest post ${active+1} of ${posts.length}`;
+    image.onerror=()=>{image.onerror=null;image.src=post.image.replace("/736x/","/474x/");};
+    image.src=post.image;
+    count.textContent=`${active+1} / ${posts.length} · Changes every 5 seconds`;
+  }
+  document.getElementById("pinterestPrevious")?.addEventListener("click",()=>show(active-1));
+  document.getElementById("pinterestNext")?.addEventListener("click",()=>show(active+1));
+  show(0);
+  window.setInterval(()=>show(active+1),5000);
 })();
 </script>
 </body>
