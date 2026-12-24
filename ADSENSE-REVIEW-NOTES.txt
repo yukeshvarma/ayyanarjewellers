@@ -1,0 +1,12 @@
+AdSense review check
+
+Prepared: separate buying guides in English and Tamil, contact, privacy and terms pages, sitemap links, homepage navigation, and the model photo path.
+
+Review before applying:
+1. The homepage contains two different AdSense publisher IDs. Google permits multiple publishers in some cases, but confirm that both belong to authorized publishers for this site. Remove any unwanted ID.
+2. The catalogue has 18 products. One entry says HUID-ZXRGHT, and other entries call longer JUMBA codes hallmarks. These do not look like the six-character BIS HUID format. Verify each item, purity, weight and code against the actual product and invoice. Remove any unsupported hallmark claim.
+3. Confirm all catalogue photos represent actual available items or label them as illustrations. Confirm the Since 1989 statement and every scheme or business claim.
+4. The new bridal model image may resemble Sai Pallavi. Confirm commercial-use and likeness rights, and avoid implying endorsement.
+5. Have the shop review the educational articles for accuracy and add its own experience. Google decides whether the site provides enough original value and whether the application is approved.
+
+The privacy page now mentions advertising cookies and third-party technologies. Confirm its wording and any additional vendor disclosures match the services actually enabled.

@@ -85,3 +85,7 @@ The voice controls use native browser speech recognition and speech synthesis an
 - An AI-generated bridal illustration is not evidence of any celebrity collaboration or endorsement.
 - The AJ redesign graphic is an illustrative poster; the **original unedited Tamil poster** remains included to validate exact scheme language.
 - Browser-only admin pages are not a replacement for a secure backend or GitHub authorization.
+
+## AdSense content pages
+
+This version adds standalone English and Tamil jewellery information pages, six buying guides, Privacy, Terms, a contact page and sitemap entries. See ADSENSE-REVIEW-NOTES.txt before publishing.
